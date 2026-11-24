@@ -32,14 +32,14 @@ export function buildPlayerHtml(token: string): string {
   <meta name="viewport"
         content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; background: #fff; }
+    html, body { margin: 0; padding: 0; background: #fff; }
 
-    /* The player fills its container, so the container needs a real height.
-       A container with no height collapses to zero and the player disappears
-       with no error at all. This one line prevents the single most common
-       "it renders blank" report. */
+    /* The player is at least as tall as the screen and grows with the paper:
+       the page scrolls and the player's top bar sticks to the top (SDK 0.11.0
+       and later). So min-height, never a fixed height: a fixed height would
+       give the learner two scrollers, or cut the paper off. */
     #root {
-      height: 100vh;
+      min-height: 100vh;
       padding: env(safe-area-inset-top) env(safe-area-inset-right)
                env(safe-area-inset-bottom) env(safe-area-inset-left);
       box-sizing: border-box;

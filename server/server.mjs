@@ -61,13 +61,20 @@ const tokenHandler = toNodeHandler(
    *
    *   resolveLearner: async (req) => {
    *     const session = await auth.getSession(req.headers)
-   *     return session?.user.id ?? null      // null returns 401
+   *     if (!session) return null            // null returns 401
+   *     return { ref: session.user.id, name: session.user.fullName, email: session.user.email }
    *   }
    *
-   * Never read the learner ID from the request body. If you do, anyone can
+   * Never read the learner from the request body. If you do, anyone can
    * submit results as anyone else by editing one JSON field.
+   *
+   * `ref` is the learner_ref: your own user ID. `name` and `email` are optional
+   * (@edpire/sdk 0.12.1): Edpire shows the name instead of the ref on its
+   * results and grading screens, on papers already submitted too, and the
+   * email only on the learner's detail and in the results CSV. Returning the
+   * ref alone, as a string, still works.
    */
-  resolveLearner: async () => "demo-learner-001",
+  resolveLearner: async () => ({ ref: "demo-learner-001", name: "Amira Ben Salah", email: "amira@example.com" }),
 
   /**
    * Optional, and omitted here only because this example publishes everything
