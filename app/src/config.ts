@@ -95,10 +95,17 @@ export const Config = {
   edpireBaseUrl: process.env.EXPO_PUBLIC_EDPIRE_BASE_URL ?? '',
 
   /**
-   * Pinned deliberately. `@edpire/sdk` is pre-1.0, so a minor release can
-   * change behaviour under you. Bump this on purpose, not by accident.
+   * Your workspace's slug: the `w=` in your script tag, under Settings ->
+   * Integrations in Edpire (`https://edpire.com/sdk/v1.js?w=<slug>`).
+   *
+   * The player loads from that URL, which updates itself: edpire.com redirects
+   * it to the exact 1.x file, so each fix reaches the app the next time the
+   * WebView loads, with no store release. The slug authorises nothing (the
+   * token does); it lets Edpire hold your app on a version for a while if a new
+   * one clashes with it, without holding anyone else back. Left empty, the
+   * player still loads, on the version everyone gets.
    */
-  sdkVersion: '0.12.1',
+  edpireWorkspace: process.env.EXPO_PUBLIC_EDPIRE_WORKSPACE ?? '',
 
   /**
    * The assessment's own learner-facing language, which decides text direction.

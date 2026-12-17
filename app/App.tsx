@@ -62,7 +62,7 @@ function Home({ onPick }: { onPick: (id: string) => void }) {
           edpire<Text style={styles.dot}>.</Text>
         </Text>
         <Text style={styles.footnote}>
-          {Config.tokenServer}   ·   SDK {Config.sdkVersion}
+          {Config.tokenServer}   ·   SDK v1
         </Text>
       </View>
 

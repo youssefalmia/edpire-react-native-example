@@ -21,6 +21,10 @@ export function buildPlayerHtml(token: string): string {
   const baseUrlLine = Config.edpireBaseUrl
     ? `baseUrl: ${JSON.stringify(Config.edpireBaseUrl)},`
     : '';
+  // The script URL that updates itself: see `edpireWorkspace` in config.ts.
+  const sdkUrl = Config.edpireWorkspace
+    ? `https://edpire.com/sdk/v1.js?w=${encodeURIComponent(Config.edpireWorkspace)}`
+    : 'https://edpire.com/sdk/v1.js';
 
   return `<!DOCTYPE html>
 <html>
@@ -33,6 +37,11 @@ export function buildPlayerHtml(token: string): string {
         content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <style>
     html, body { margin: 0; padding: 0; background: #fff; }
+
+    /* The player takes its typography from the page on purpose, so it looks
+       like your app. A WebView page with no font gets the platform default,
+       which on iOS is Times. Put your app's font here. */
+    body { font-family: system-ui, -apple-system, Roboto, sans-serif; line-height: 1.5; }
 
     /* The player is at least as tall as the screen and grows with the paper:
        the page scrolls and the player's top bar sticks to the top (SDK 0.11.0
@@ -49,7 +58,7 @@ export function buildPlayerHtml(token: string): string {
 <body>
   <div id="root"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@edpire/sdk@${Config.sdkVersion}/dist/umd/index.global.js"></script>
+  <script src="${sdkUrl}"></script>
   <script>
     // React Native's bridge takes a STRING, unlike most web message APIs. Send
     // an object and you receive "[object Object]" on the native side, which is
@@ -75,8 +84,8 @@ export function buildPlayerHtml(token: string): string {
     });
 
     if (typeof EdpireSDK === 'undefined') {
-      // The bundle is loaded from a CDN, so this is the offline case. Say so,
-      // rather than leaving a blank screen with no explanation.
+      // The bundle comes from edpire.com and jsDelivr, so this is the offline
+      // case. Say so, rather than leaving a blank screen with no explanation.
       send('error', {
         code: 'SDK_NOT_LOADED',
         message: 'The Edpire SDK bundle did not load. Check the device\\'s connectivity.'
